@@ -234,9 +234,13 @@
         }
 
         function renderReplyTargets(selectedId = replyTarget.value) {
-            const filteredComments = replyComments.filter((comment) =>
-                !replyDateFilter.value || comment.activityDate === replyDateFilter.value
-            );
+            const filteredComments = replyComments
+                .filter((comment) =>
+                    !replyDateFilter.value || comment.activityDate === replyDateFilter.value
+                )
+                .sort((a, b) =>
+                    (b.activityDate || '').localeCompare(a.activityDate || '')
+                );
             replyTarget.replaceChildren();
 
             if (filteredComments.length === 0) {
@@ -256,10 +260,10 @@
                     ? `${bodyCharacters.slice(0, 80).join('')}…`
                     : body;
                 const numberLabel = comment.number == null
-                    ? '番号なし'
-                    : `投稿番号: ${comment.number}`;
+                    ? '投稿番号:なし'
+                    : `投稿番号:${comment.number}`;
                 const dateLabel = comment.activityDate || '';
-                const label = `${dateLabel ? `${dateLabel} - ` : ''}${numberLabel} - ${preview}`;
+                const label = `${dateLabel ? `${dateLabel}-` : ''}${numberLabel} - ${preview}`;
                 replyTarget.add(new Option(label, comment.id));
             });
 
